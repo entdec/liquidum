@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1
+
+- The `helper` tag calls only a route's `_path` or `_url` helper and the view
+  helpers in `config.helpers` (formatting ones by default; a host adds its
+  own), with `public_send`. It called any method by name before, of the tag
+  or the view, `instance_eval` too: whoever wrote a template could run Ruby.
+  Any other name is a `Liquid::ArgumentError`.
+
 ## 1.5.0
 
 - `Liquidum::Conditions`: rules on Liquid variables, met with all or any of

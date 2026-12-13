@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0
+
+- Liquidum no longer depends on kramdown and kramdown-parser-gfm. Its own
+  code never used them: `Liquidum.render(source, filter: "markdown")` passes
+  the result to the Markdown library Tilt finds, which was kramdown only
+  because Liquidum installed it. An app that renders with `filter: "markdown"`
+  adds a Markdown gem Tilt supports itself (`kramdown`, or `commonmarker`, …).
+
 ## 1.5.1
 
 - The `helper` tag calls only a route's `_path` or `_url` helper and the view
